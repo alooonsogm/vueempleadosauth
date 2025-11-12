@@ -20,8 +20,18 @@ export default class ServiceEmpleados {
     getPerfilEmpleado(token){
         return new Promise(function(resolve) {
             var request = "api/Empleados/PerfilEmpleado";
-            axios.get(Global.urlEmpleados + request, {"Authorization": "bearer " + token}).then(response => {
-                console.log("Perfil extraido: " + response.data);
+            axios.get(Global.urlEmpleados + request, {headers: {"Authorization": "bearer " + token}}).then(response => {
+                console.log("Perfil extraido: " + response.data.apellido);
+                resolve(response.data);
+            })
+        })
+    }
+
+    getSubordinados(token) {
+        return new Promise(function(resolve) {
+            let request = "api/Empleados/Subordinados";
+            axios.get(Global.urlEmpleados + request, {headers: {"Authorization": "bearer " + token}}).then(response => {
+                console.log("Leyendo Subordinados");
                 resolve(response.data);
             })
         })
